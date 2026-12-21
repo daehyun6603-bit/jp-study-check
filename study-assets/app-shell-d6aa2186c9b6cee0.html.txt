@@ -1,0 +1,196 @@
+<!DOCTYPE html><html class="notranslate" lang="ko" translate="no"><head><meta charset="utf-8">
+<meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport">
+<title>일본어 학습</title>
+<meta content="yes" name="apple-mobile-web-app-capable">
+<meta content="#FFFFFF" name="theme-color">
+<link rel="stylesheet" href="./study-assets/boot-screen-6de452a6d16da11f.css">
+<link rel="stylesheet" href="./study-assets/conn-trainer-c2e4e7460eab38dd.css?v=84e56cb081">
+<link rel="stylesheet" href="./study-assets/kanji-cards-4f2f9dd1a979bc28.css?v=fcc3967446">
+<link rel="stylesheet" href="./app/ui/style.css?v=10baa1a90b">
+<script src="./study-neural-voice.js?v=ce014c706f"></script>
+<script src="./study-voice.js?v=833c2f3bcd"></script>
+<script src="./study-sync-before.js?v=52edc3f1bc"></script>
+</head><body>
+<main id="studyDbBoot" aria-label="오늘 학습">
+  <div class="study-boot-content">
+    <header class="study-boot-bar"><i class="sb-icon" aria-hidden="true"></i><h1>오늘 학습</h1></header>
+    <time id="studyDbBootDate"></time>
+    <section class="study-boot-card">
+      <p id="studyDbBootMessage" role="status">오늘 학습 불러오는 중</p>
+      <div class="study-boot-progress" aria-hidden="true"><i></i></div>
+      <div class="study-boot-action"><button id="studyDbBootRetry" type="button" hidden>다시 연결</button></div>
+    </section>
+    <ol class="sb-list" aria-hidden="true"><li><i></i><span><em></em><em></em></span></li><li><i></i><span><em></em><em></em></span></li><li><i></i><span><em></em><em></em></span></li><li><i></i><span><em></em><em></em></span></li><li><i></i><span><em></em><em></em></span></li></ol>
+  </div>
+</main>
+<header class="top-app-bar">
+  <button type="button" id="navDrawerBtn" class="icon-btn" data-menu="open" aria-label="메뉴 열기" aria-controls="irohaMenuDrawer" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <h1 id="topNavTitle">오늘 학습</h1>
+  
+  <div class="top-actions"></div>
+  <button type="button" class="icon-btn" data-menu-target="settings" aria-label="설정"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+</header>
+<div id="irohaMenuBackdrop" class="menu-backdrop" data-menu="close" hidden></div>
+<nav id="irohaMenuDrawer" class="menu-drawer" aria-label="메뉴" aria-hidden="true">
+  <div class="menu-head"><b>일본어 학습</b><button type="button" class="icon-btn" data-menu="close" aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div id="menuToday" class="menu-today" hidden></div>
+  <button type="button" class="menu-item" data-menu-target="zen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><span class="menu-item-text"><b>오늘</b></span></button>
+  <button type="button" class="menu-item" data-menu-target="textbook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/></svg><span class="menu-item-text"><b>교재·자료</b><small>청해 · 독해 · 단어 · 문법</small></span></button>
+  <button type="button" class="menu-item" data-menu-target="review"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4.5V9h4.5"/></svg><span class="menu-item-text"><b>복습</b><small>틀린 문제</small></span></button>
+  <button type="button" class="menu-item" data-menu-target="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8"/></svg><span class="menu-item-text"><b>설정</b></span></button>
+  <p class="menu-foot"><b lang="ja">毎日、少しずつ。</b><small>하루 한 걸음, 일본어.</small></p>
+</nav>
+
+<section id="screen-zen" class="screen active" aria-label="오늘 학습">
+  <div id="rmRoot" class="hm" aria-live="polite"></div>
+  <details id="homeExtraWrap" class="hm-more">
+    <summary><span class="hm-text"><b>더 하기</b><small id="homeMoreHint">한자·문법</small></span><svg class="hm-chev" viewBox="0 0 20 20" aria-hidden="true"><path d="m5 7.5 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+    <div class="hm-more-body">
+      <div id="homeExtra" class="rb-task-list"></div>
+      <a class="kanji-card hm-row" id="studyKanjiCardsLink" href="#kanji" data-module="./study-assets/kanji-cards-1a97eb002696c1f8.js?v=b08ca1b815">
+        <span class="hm-icon" aria-hidden="true" data-icon="kanji" data-icon-size="18"></span>
+        <span class="hm-text"><b>한자·문법</b><small>한자 읽기 카드 · 품사접속</small></span>
+        <span class="hm-count">열기</span>
+      </a>
+    </div>
+  </details>
+</section>
+
+<section id="screen-study" class="screen" aria-label="단어 카드">
+  <div class="study-head">
+    <button type="button" class="icon-btn back-btn" data-study="back" aria-label="그만하고 홈으로"><svg class="design-back-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg></button>
+    <div class="study-head-text"><b id="studyTitle">단어 카드</b><small id="studyProgress"></small></div>
+    <button type="button" class="furi-toggle compact is-on" aria-pressed="true" aria-disabled="false" data-furi>읽는 법 켜짐</button>
+  </div>
+  <div class="progress-bar" aria-hidden="true"><i id="studyProgFill"></i></div>
+  <main class="card study-card">
+    <div class="study-meta"><span id="qTypeLabel"></span>
+      <button type="button" id="btnSpeaker" class="speaker-btn" data-study="speak" aria-label="듣기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>듣기</button></div>
+    <div id="qMainText" class="q-main" aria-live="polite"></div>
+    <p id="qGuide" class="q-guide"></p>
+    <div id="answerArea" class="answer-area" role="region" aria-label="정답" hidden></div>
+  </main>
+  <footer class="study-dock" aria-label="학습 버튼">
+    <button type="button" id="flashcardCover" class="btn-primary" data-study="reveal">정답 확인</button>
+    <div id="evalContainer" class="eval-grid" hidden>
+      <p id="gradeGuide" class="grade-guide"></p>
+      <button type="button" class="btn-eval bg-again" data-study="grade" data-q="1"><b>모름</b></button>
+      <button type="button" class="btn-eval bg-good" data-study="grade" data-q="4"><b>혼자 떠올림</b></button>
+    </div>
+  </footer>
+</section>
+
+<section id="screen-evening" class="screen" aria-label="오답 복습"></section>
+<section id="screen-exam" class="screen" aria-label="교재 복습"></section>
+<section id="screen-complete" class="screen" aria-label="학습 완료">
+  <div class="card complete-card">
+    <div class="complete-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 12.5 4 4 8-9"/></svg></div>
+    <h2 id="completeTitle">학습 완료</h2>
+    <p id="completeSub"></p>
+    <button type="button" class="btn-primary" id="completeNext" data-study="next" hidden></button>
+    <button type="button" class="btn-primary" id="completeHome" data-go="screen-zen">홈으로</button>
+  </div>
+</section>
+
+<section id="screen-practice" class="screen" aria-label="교재·자료">
+  <h2 id="textbookSectionTitle" class="section-title">교재</h2>
+  <div class="prac-books">
+    <button type="button" class="set-row" data-prac="exam" data-section="listening"><span class="hm-icon" aria-hidden="true" data-icon="listen" data-icon-size="18"></span>
+      <span class="slot-text"><b class="slot-title">청해 교재</b><small class="slot-detail" data-prac-unit="listening"></small></span><span class="slot-badge">학습하기</span></button>
+    <button type="button" class="set-row" data-prac="exam" data-section="reading"><span class="hm-icon" aria-hidden="true" data-icon="read" data-icon-size="18"></span>
+      <span class="slot-text"><b class="slot-title">독해 교재</b><small class="slot-detail" data-prac-unit="reading"></small></span><span class="slot-badge">학습하기</span></button>
+  </div>
+  <details id="studyMaterialsDetails" class="materials" open>
+    <summary id="irohaMaterialsTitle" class="section-title">자료</summary>
+    <div class="mat-grid">
+      <button type="button" class="mat-tile" data-lib="vocab"><span class="hm-icon" aria-hidden="true" data-icon="word" data-icon-size="18"></span><b>단어</b><small>단어장</small></button>
+      <button type="button" class="mat-tile" data-lib="sentence"><span class="hm-icon" aria-hidden="true" data-icon="sentence" data-icon-size="18"></span><b>예문</b><small>문장</small></button>
+      <button type="button" class="mat-tile" data-lib="dialogue"><span class="hm-icon" aria-hidden="true" data-icon="dialogue" data-icon-size="18"></span><b>회화</b><small>대화</small></button>
+      <button type="button" class="mat-tile" data-lib="grammar"><span class="hm-icon" aria-hidden="true" data-icon="grammar" data-icon-size="18"></span><b>문법</b><small>문법 정리</small></button>
+    </div>
+  </details>
+</section>
+
+<section id="screen-library" class="screen" aria-label="자료">
+  <div class="study-head">
+    <button type="button" class="icon-btn back-btn" data-lib="back" aria-label="뒤로"><svg class="design-back-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg></button>
+    <div class="study-head-text"><b id="libTitle">단어장</b><small id="libVocabResultStatus" role="status"></small></div>
+    <button type="button" id="btnFuri" class="furi-toggle compact is-on" aria-pressed="true" data-lib="furi">읽는 법 켜짐</button>
+  </div>
+  <div class="iroha-library-controls">
+    <label id="libVocabSearchControl" class="lib-search"><span class="sr-only">단어·읽기·뜻 검색</span>
+      <input id="libVocabSearch" type="search" placeholder="단어·읽기·뜻 검색" aria-label="단어·읽기·뜻 검색" autocomplete="off"></label>
+    <button type="button" id="libChapterTrigger" class="lib-ch-trigger" data-lib="chapters" aria-expanded="false" aria-controls="libChapterDrawerOverlay">
+      <small>자료 범위</small><b id="libChapterTriggerText">모든 장</b><span class="lib-ch-chev" aria-hidden="true" data-icon="chevDown" data-icon-size="18"></span></button>
+    <select id="libVocabMemoryFilter" class="lib-filter" aria-label="기억 상태 필터">
+      <option value="all">필터 · 전체</option><option value="new">필터 · 처음</option><option value="learning">필터 · 학습</option>
+      <option value="settling">필터 · 정착</option><option value="mastered">필터 · 장기</option></select>
+  </div>
+  <div id="libResults" class="lib-scroll">
+    <div id="grammarCards" class="gr-cards" style="display:none"></div>
+    <table id="listTable" class="lib-table"><tbody id="libBody"></tbody></table>
+  </div>
+  <div id="libChapterDrawerOverlay" class="lib-ch-overlay" aria-hidden="true">
+    <section class="lib-ch-drawer" role="dialog" aria-modal="true" aria-labelledby="libChapterDrawerHeading">
+      <div class="lib-ch-head"><button type="button" class="icon-btn" data-lib="chapters-close" aria-label="학습 범위 선택 뒤로가기"><svg class="design-back-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg></button>
+        <div><small>학습 범위</small><h2 id="libChapterDrawerHeading">학습 범위 선택</h2></div></div>
+      <p class="set-note">현재 <b id="libChapterDrawerCurrent">모든 장</b></p>
+      <div id="libChapterDrawerGrid" class="lib-ch-grid"></div>
+    </section>
+  </div>
+</section>
+
+<section id="screen-settings" class="screen" aria-label="설정">
+  <div id="iroha-settings-panel-scope" class="set-page"></div>
+  <section class="set-section"><h2 class="set-caption">기록</h2>
+    <div id="iroha-settings-panel-data" class="set-panel set-group set-card">
+      <h3 class="set-group-title">기록과 백업</h3>
+    </div>
+  </section>
+  <p class="set-foot">바꾸면 바로 저장돼요.</p>
+</section>
+
+<script src="./study-assets/iroha-packed-tables-runtime-2bb72ea2200d4524.js"></script>
+<script src="./study-assets/iroha-content-loader-b022a50113f099e9.js"></script>
+<script src="./app/core/time.js?v=7829084596"></script>
+<script src="./app/core/util.js?v=43667d0be8"></script>
+<script src="./app/core/store.js?v=3c15d6dc64"></script>
+<script src="./app/core/reading.js?v=30efcd857a"></script>
+<script src="./app/core/blanks.js?v=6e15021cd5"></script>
+<script src="./app/core/exam-view.js?v=d653d9902b"></script>
+<script src="./app/data/units.js?v=c85d8a9cf1"></script>
+<script src="./app/core/content.js?v=909a463733"></script>
+<script src="./app/data/gloss.js?v=38abe35355"></script>
+<script src="./app/core/explain.js?v=5ce5d251eb"></script>
+<script src="./app/engines/review.js?v=706032653c"></script>
+<script src="./app/engines/plan-policy.js?v=2ce77f3fb5"></script>
+<script src="./app/engines/exam-review.js?v=b67ccb8f3f"></script>
+<script src="./app/engines/word-plan.js?v=4d881590f4"></script>
+<script src="./app/engines/grammar-vocab.js?v=dba3f362cd"></script>
+<script src="./app/engines/grammar.js?v=09e25eddd3"></script>
+<script src="./app/engines/rest.js?v=4fc4c610b5"></script>
+<script src="./app/engines/plan.js?v=cb9184b17b"></script>
+<script src="./app/engines/wrong.js?v=8714a2ad9a"></script>
+<script src="./app/engines/practice.js?v=f4bb187317"></script>
+<script src="./app/engines/audio.js?v=2cc060b982"></script>
+<script src="./app/data/recorded.js?v=8fc2da6942"></script>
+<script src="./app/engines/recorded.js?v=ee86e90002"></script>
+<script src="./app/engines/mp3-track.js?v=db558a904a"></script>
+<script src="./app/data/vocab-audit.js?v=b859457ccd"></script>
+<script src="./app/core/compat.js?v=6a6ab0b100"></script>
+<script src="./study-assets/word-examples-3f1fdd35887dcc83.js?v=85ffe00369"></script>
+<script src="./app/ui/home.js?v=c4d1d92559"></script>
+<script src="./app/ui/kg.js?v=43b061d600"></script>
+<script src="./app/ui/study.js?v=eef59b6c87"></script>
+<script src="./app/ui/wrong.js?v=7b84978615"></script>
+<script src="./app/ui/exam.js?v=4b9de57b5f"></script>
+<script src="./app/ui/car.js?v=3faf704100"></script>
+<script src="./app/ui/count.js?v=f99070a84e"></script>
+<script src="./app/ui/settings.js?v=c4b2ea4750"></script>
+<script src="./app/ui/library.js?v=89a6f67da2"></script>
+<script src="./app/ui/nav.js?v=8de5b3dc91"></script>
+<script src="./study-events.js?v=a383f8cb63"></script>
+<script type="module" src="./study-sync.js?v=5921d4217f"></script>
+<script src="./study-assets/conn-trainer-1826c37d50624fe6.js?v=f74f5b1202"></script>
+<script src="./app/ui/boot.js?v=ca6d432225"></script>
+</body></html>

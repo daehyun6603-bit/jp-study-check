@@ -1,0 +1,104 @@
+/* 한자 읽기 카드 (본체 앱 안 화면, 2026-12-16). 예전 페이지 스타일을 #kanjiCardsView 안으로만 묶었다. */
+#kanjiCardsView { --fs-ruby: 11px; --fs-caption: 12px; --fs-note: 14px; --fs-body: 16px; --fs-sentence: 18px; --fs-title: 22px; --fs-word: 28px; position: fixed; inset: 0; z-index: 2400; overflow: auto; -webkit-overflow-scrolling: touch;
+ --study-word: 1.75rem; --study-sentence: 1.125rem; --study-meaning: 1rem; --study-reading: .9375rem; --study-note: .875rem; --study-ruby: .6875rem; }
+:root[data-text-size="large"] #kanjiCardsView { --study-word: 2rem; --study-sentence: 1.25rem; --study-meaning: 1.125rem; --study-reading: 1.0625rem; --study-note: 1rem; }
+:root[data-text-size="xlarge"] #kanjiCardsView { --study-word: 2.25rem; --study-sentence: 1.375rem; --study-meaning: 1.25rem; --study-reading: 1.125rem; --study-note: 1.0625rem; }
+#kanjiCardsView[hidden] { display: none !important; }
+html.kc-open, html.kc-open body { overflow: hidden; }
+#kanjiCardsView {
+ /* 2026-12-17: 색, 글꼴, 둥근 정도는 앱 공통 값(app/ui/style.css)을 그대로 쓴다. */
+ color-scheme: light;
+}
+#kanjiCardsView * { box-sizing: border-box; }
+#kanjiCardsView [hidden] { display: none !important; }
+#kanjiCardsView { margin: 0; overflow-wrap: anywhere; background: var(--bg); color: var(--ink); font: 400 var(--fs-base)/1.5 var(--font); }
+#kanjiCardsView .wrap { max-width: 560px; margin: 0 auto; padding: var(--sp-1) var(--sp-4) calc(32px + env(safe-area-inset-bottom)); }
+#kanjiCardsView .progress-card, #kanjiCardsView .card { padding: 16px; border: 1px solid var(--line); border-bottom-width: 1px; border-radius: var(--radius); background: var(--card); }
+#kanjiCardsView #kc-progress-text { font: 600 1.05rem/1.4 var(--font); }
+#kanjiCardsView .progress-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; margin-bottom: 8px; }
+#kanjiCardsView #kc-sync, #kanjiCardsView #kc-mix, #kanjiCardsView .repeats { color: var(--ink-soft); font-size: var(--fs-note); }
+#kanjiCardsView #kc-sync { margin: 8px 0 0; }
+#kanjiCardsView progress { display: block; width: 100%; height: 6px; border: 0; border-radius: 999px; overflow: hidden; accent-color: var(--brand); }
+#kanjiCardsView progress::-webkit-progress-bar { border-radius: 999px; background: var(--track); }
+#kanjiCardsView progress::-webkit-progress-value { border-radius: 999px; background: var(--brand); }
+#kanjiCardsView progress::-moz-progress-bar { border-radius: 999px; background: var(--brand); }
+#kanjiCardsView nav, #kanjiCardsView .actions { display: flex; gap: 8px; }
+#kanjiCardsView nav { margin-top: 16px; padding: 5px; border: 1px solid var(--line); background: var(--card); border-radius: var(--radius); }
+/* :where 로 감싸 .primary, .miss 같은 버튼 모양이 이긴다. 머리줄 버튼은 공통 모양 그대로. */
+#kanjiCardsView :where(button:not(.icon-btn):not(.furi-toggle)), #kanjiCardsView #kc-sign-in { min-height: 44px; padding: 8px 12px; border: 1px solid var(--line); border-radius: var(--radius-sm); color: var(--ink); background: var(--card); font: inherit; font-weight: 600; cursor: pointer; transition: transform .08s, border-bottom-width .08s; }
+#kanjiCardsView button:not(:disabled):active { transform: none; opacity: .72; border-bottom-width: 1px; }
+#kanjiCardsView button[aria-pressed=true] { color: #fff; background: var(--brand); border-color: var(--brand-ink); font-family: var(--font); font-weight: 400; }
+#kanjiCardsView :focus-visible { outline: 3px solid var(--brand); outline-offset: 3px; }
+#kanjiCardsView nav button, #kanjiCardsView .actions button { flex: 1; min-width: 0; }
+#kanjiCardsView nav button { border-color: transparent; border-bottom-width: 1px; font-size: var(--fs-body); }
+#kanjiCardsView .connection { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+#kanjiCardsView .connection:not(:has(#kc-message:not(:empty), #kanjiCardsView #kc-retry:not([hidden]), #kanjiCardsView #kc-sign-in:not([hidden]))), #kanjiCardsView #kc-message:empty, #kanjiCardsView #kc-repeats:empty, #kanjiCardsView #kc-finish-note:empty { display: none; }
+#kanjiCardsView .connection p { color: var(--ink-soft); margin: 0; }
+#kanjiCardsView #kc-sign-in { display: inline-flex; align-items: center; color: var(--brand); }
+#kanjiCardsView .waiting { display: grid; gap: 4px; padding: 12px; margin-top: 12px; border-radius: 12px; background: var(--bg); text-align: left; }
+#kanjiCardsView .waiting p { margin: 0; color: var(--ink-soft); font-size: var(--fs-note); }
+#kanjiCardsView .waiting #kc-waiting-count { color: var(--ink); font-weight: 700; }
+#kanjiCardsView #kc-waiting-date:empty { display: none; }
+#kanjiCardsView #kc-meaning, #kanjiCardsView #kc-reading { min-width: 0; overflow-wrap: anywhere; }
+#kanjiCardsView #kc-meaning { font-size: var(--study-meaning); }
+#kanjiCardsView .waiting button { margin-top: 4px; color: var(--brand); }
+#kanjiCardsView .practice-panel { margin-top: 12px; padding: 8px 12px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); }
+#kanjiCardsView .practice-header { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+#kanjiCardsView .practice-header h2 { margin: 0; font-size: var(--fs-body); }
+#kanjiCardsView #kc-practice-progress { margin: 0; color: var(--brand); font-size: var(--study-note); font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+#kanjiCardsView #kc-practice-back { order: -1; }
+#kanjiCardsView #kc-practice-note { margin: 4px 0 0; color: var(--ink-soft); font-size: var(--study-note); word-break: keep-all; }
+#kanjiCardsView .card { margin-top: 16px; text-align: center; }
+#kanjiCardsView #kc-card { display: grid; grid-template-rows: auto minmax(5.5rem,auto) minmax(4rem,auto); align-items: center; gap: 8px; }
+#kanjiCardsView #kc-card[data-mode="practice"] { grid-template-rows: minmax(5.5rem,auto) minmax(3.5rem,auto); }
+#kanjiCardsView .tag { justify-self: end; padding: 3px 10px; border-radius: 999px; font-family: var(--font); background: var(--brand-soft); color: var(--brand); font-size: var(--fs-note); font-weight: 700; }
+#kanjiCardsView .tag[data-kind=review], #kanjiCardsView .tag[data-kind=retry] { background: var(--again-soft); color: var(--again-ink); }
+#kanjiCardsView .kanji { font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif CJK JP", serif; font-weight: 650; font-size: var(--study-word); line-height: 1.18; overflow-wrap: anywhere; }
+#kanjiCardsView #kc-cue { color: var(--ink-soft); margin: 4px 0 0; }
+#kanjiCardsView #kc-cue:empty { display: none; }
+#kanjiCardsView .answer-slot { display: grid; place-items: center; min-width: 0; color: var(--ink-soft); }
+#kanjiCardsView .answer { width: 100%; min-width: 0; padding: 4px 0; }
+#kanjiCardsView .reading { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; margin-bottom: 8px; color: var(--brand); font-size: var(--study-reading); line-height: 1.2; overflow-wrap: anywhere; }
+#kanjiCardsView .reading button { font-size: var(--fs-note); color: var(--brand); }
+#kanjiCardsView .actions { margin-top: 12px; }
+#kanjiCardsView .actions button { min-height: 52px; }
+#kanjiCardsView .primary { background: var(--brand); color: #fff; border: 0; font: 600 var(--fs-base)/1.2 var(--font); }
+#kanjiCardsView .miss { background: #fff; color: var(--again-ink); border-color: var(--line); }
+#kanjiCardsView button:disabled { opacity: .64; cursor: default; }
+#kanjiCardsView .finish h2 { margin: 0; font: 600 var(--fs-lg)/1.3 var(--font); color: var(--ink); }
+#kanjiCardsView .finish p { margin: 8px 0 0; color: var(--ink-soft); }
+#kanjiCardsView .finish .waiting p { margin: 0; }
+#kanjiCardsView #kc-wrong-continue { width: 100%; margin-top: 12px; }
+#kanjiCardsView #kc-repeats { margin: 12px 0 0; text-align: center; }
+/* Reading choices and the answer explanation (2026-12-05). */#kanjiCardsView .choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; width: 100%; margin-top: 8px; }
+#kanjiCardsView .choices button { min-height: 56px; font-size: var(--fs-sentence); font-weight: 600; }
+#kanjiCardsView .choices button[data-state=right] { border-color: var(--ok); background: var(--ok-soft); color: var(--ok-ink); }
+#kanjiCardsView .choices button[data-state=wrong] { border-color: var(--again); background: var(--again-soft); color: var(--again-ink); }
+#kanjiCardsView .choices button:disabled { opacity: 1; }
+#kanjiCardsView .choices:empty, #kanjiCardsView #kc-hint[hidden] + .choices[data-done] { display: none; }
+#kanjiCardsView .verdict { margin: 14px 0 8px; font: 600 1.15rem/1.4 var(--font); }
+#kanjiCardsView .verdict[data-ok=true] { color: var(--ok-ink); }
+#kanjiCardsView .verdict[data-ok=false] { color: var(--again-ink); }
+#kanjiCardsView .bridge { display: grid; gap: 8px; margin-top: 12px; text-align: left; }
+#kanjiCardsView .bridge:empty, #kanjiCardsView .family:empty, #kanjiCardsView .chosen-note:empty { display: none; }
+#kanjiCardsView .bridge-row { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 12px; background: var(--bg); }
+#kanjiCardsView .bridge-row .kanji { font-size: var(--fs-title); width: 1.8rem; text-align: center; }
+#kanjiCardsView .bridge-row b { font-size: var(--fs-sentence); }
+#kanjiCardsView .bridge-row .rule { margin-left: auto; color: var(--ink-soft); font-size: var(--fs-note); }
+#kanjiCardsView .chosen-note { margin: 8px 0 0; color: var(--ink-soft); font-size: var(--fs-note); word-break: keep-all; }
+#kanjiCardsView .family { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; justify-content: center; }
+#kanjiCardsView .family span { padding: 4px 8px; border: 1px solid var(--line); border-radius: 10px; font-size: var(--fs-note); }
+/* Choices covered until the reader has tried to recall (2026-12-06). */#kanjiCardsView .choices[data-covered=true] { grid-template-columns: 1fr; }
+#kanjiCardsView .choices .choices-cover { min-height: 120px; border: 1px solid var(--line); border-bottom-width: 1px; background: var(--brand-soft); color: var(--brand); font-size: var(--fs-body); font-weight: 700; }
+/* Reading split line and mistake-type practice (2026-12-06). */#kanjiCardsView .split-line { margin: 4px 0 0; text-align: center; font-size: var(--fs-body); color: var(--ink-soft); }
+#kanjiCardsView .split-line b { color: var(--ink, inherit); font-weight: 700; }
+#kanjiCardsView .split-line mark { background: none; color: var(--brand); font-weight: 700; }
+#kanjiCardsView .bridge:has(.split-line) { display: block; margin-top: 8px; }
+#kanjiCardsView .reason-sets { margin: 16px 0 0; padding: 12px 14px; border: 1px solid var(--line); border-bottom-width: 1px; border-radius: var(--radius); background: var(--card, #fff); }
+#kanjiCardsView .reason-sets[hidden] { display: none; }
+#kanjiCardsView .reason-sets h2 { margin: 0 0 8px; font-size: var(--fs-body); }
+#kanjiCardsView .reason-row { display: flex; flex-wrap: wrap; gap: 8px; }
+#kanjiCardsView .reason-row button { min-height: 40px; padding: 0 12px; font-size: var(--fs-note); }
+/* Explanation of a wrong choice reads as text: left-aligned (2026-12-06). */#kanjiCardsView .chosen-note { text-align: left; padding: 8px 12px; border-radius: 10px; background: var(--bg); color: var(--ink); }
+#kanjiCardsView .chosen-note:empty { display: none; padding: 0; }
+/* 흰 바탕·남색 포인트 디자인: 글꼴 하나, 테두리 1px, 그림자 없음 */#kanjiCardsView button:not(:disabled):active, #kanjiCardsView .primary:active { transform: none; opacity: .72; }

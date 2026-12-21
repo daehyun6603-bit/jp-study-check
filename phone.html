@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>점검용 화면 (iPhone 17 Pro Max 440x956)</title>
+<style>
+body{margin:0;font:13px/1.4 system-ui,sans-serif;display:flex;gap:12px;padding:8px;background:#eee}
+#wrap{flex:none;width:440px;height:956px;border:1px solid #999;background:#fff}
+iframe{width:440px;height:956px;border:0;display:block}
+#side{flex:1;min-width:0}
+#out{white-space:pre-wrap;word-break:break-all;background:#fff;border:1px solid #ccc;padding:6px;max-height:900px;overflow:auto}
+button{font-size:13px;margin:0 4px 6px 0}
+</style></head><body>
+<div id="wrap"><iframe id="f" title="앱"></iframe></div>
+<div id="side">
+<button id="chk" type="button">화면 검사</button><button id="top" type="button">맨 위로</button><button id="bot" type="button">맨 아래로</button><button id="pgdn" type="button">한 화면 아래로</button>
+<div id="out">아직 검사 안 함</div>
+</div>
+<script>
+const f=document.getElementById('f');
+f.src='./index.html'+location.search;
+const out=document.getElementById('out');
+const name=el=>{let s=el.tagName.toLowerCase();if(el.id)s+='#'+el.id;if(el.classList.length)s+='.'+[...el.classList].slice(0,3).join('.');return s};
+const path=el=>{const a=[];for(let e=el;e&&e.nodeType===1&&a.length<4;e=e.parentElement)a.unshift(name(e));return a.join(' > ')};
+const txt=el=>(el.innerText||el.textContent||'').replace(/\s+/g,' ').trim().slice(0,40);
+function visible(w,el){const cs=w.getComputedStyle(el);if(cs.display==='none'||cs.visibility==='hidden'||+cs.opacity===0)return false;const r=el.getBoundingClientRect();return r.width>0&&r.height>0}
+function inScroller(w,el){for(let e=el.parentElement;e;e=e.parentElement){const o=w.getComputedStyle(e).overflowX;if((o==='auto'||o==='scroll')&&e.scrollWidth>e.clientWidth)return true}return false}
+function scroller(){const d=f.contentDocument;const s=d.querySelector('.screen.active');let best=d.scrollingElement;for(const e of [s,...(s?s.querySelectorAll('*'):[])]){if(!e)continue;const o=f.contentWindow.getComputedStyle(e).overflowY;if((o==='auto'||o==='scroll')&&e.scrollHeight>e.clientHeight+2){best=e;break}}return best}
+document.getElementById('top').onclick=()=>{const s=scroller();s.scrollTop=0;f.contentWindow.scrollTo(0,0)};
+document.getElementById('bot').onclick=()=>{const s=scroller();s.scrollTop=s.scrollHeight;f.contentWindow.scrollTo(0,1e6)};
+document.getElementById('pgdn').onclick=()=>{const s=scroller();s.scrollTop+=s.clientHeight*0.85;f.contentWindow.scrollBy(0,800)};
+document.getElementById('chk').onclick=()=>{
+ const w=f.contentWindow,d=w.document,W=d.documentElement.clientWidth,H=d.documentElement.clientHeight;const L=[];
+ const act=d.querySelector('.screen.active');
+ L.push('화면: '+(act?act.id:'?')+' / 폭 '+W+' 높이 '+H+' / 문서 폭 '+d.documentElement.scrollWidth);
+ const sc=scroller();L.push('스크롤: '+Math.round(sc.scrollTop)+' / '+sc.scrollHeight);
+ const els=[...d.body.querySelectorAll('*')].filter(e=>visible(w,e));
+ const over=[],clip=[];
+ for(const e of els){const r=e.getBoundingClientRect();
+  if((r.right>W+1||r.left<-1)&&!inScroller(w,e))over.push(e);
+  const cs=w.getComputedStyle(e);
+  if(txt(e)&&e.children.length===0&&e.scrollWidth>e.clientWidth+1&&cs.overflowX!=='visible'&&cs.overflowX!=='auto'&&cs.overflowX!=='scroll')clip.push(e);
+  else if(txt(e)&&e.children.length===0&&e.scrollHeight>e.clientHeight+2&&(cs.overflowY==='hidden'||cs.overflowY==='clip'))clip.push(e);
+ }
+ const top=a=>a.filter(e=>!a.some(o=>o!==e&&o.contains(e)));
+ L.push('\n[화면 밖으로 나감] '+top(over).length);for(const e of top(over).slice(0,15)){const r=e.getBoundingClientRect();L.push('- '+path(e)+' L'+Math.round(r.left)+' R'+Math.round(r.right)+' "'+txt(e)+'"')}
+ L.push('\n[글자 잘림] '+clip.length);for(const e of clip.slice(0,15))L.push('- '+path(e)+' sw'+e.scrollWidth+'/'+e.clientWidth+' sh'+e.scrollHeight+'/'+e.clientHeight+' "'+txt(e)+'"');
+ // overlapping text runs
+ const runs=[];const tw=d.createTreeWalker(d.body,NodeFilter.SHOW_TEXT);let n;
+ while((n=tw.nextNode())&&runs.length<600){if(!n.data.trim())continue;const p=n.parentElement;if(!p||!visible(w,p))continue;const rg=d.createRange();rg.selectNodeContents(n);for(const r of rg.getClientRects())if(r.width>1&&r.height>1&&r.bottom>0&&r.top<H*3)runs.push({p,r,t:n.data.trim().slice(0,20)})}
+ const ov=[];for(let i=0;i<runs.length;i++)for(let j=i+1;j<runs.length;j++){const a=runs[i],b=runs[j];if(a.p===b.p)continue;const x=Math.min(a.r.right,b.r.right)-Math.max(a.r.left,b.r.left),y=Math.min(a.r.bottom,b.r.bottom)-Math.max(a.r.top,b.r.top);if(x>2&&y>3){ov.push(a.t+' ⟷ '+b.t+' ('+path(a.p)+' / '+path(b.p)+')');if(ov.length>15)break}}
+ L.push('\n[글자 겹침] '+ov.length);for(const s of ov)L.push('- '+s);
+ out.textContent=L.join('\n');
+};
+</script>
+</body></html>
