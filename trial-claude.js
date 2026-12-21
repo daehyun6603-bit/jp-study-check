@@ -43,7 +43,7 @@
   const canonical = Object.keys(snapshot).sort().map(k => [k, snapshot[k]]);
   const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(JSON.stringify(canonical)));
   const fingerprint = Array.from(new Uint8Array(b), n => n.toString(16).padStart(2, '0')).join('');
-  const revision = 'trial-seed-1';
+  const revision = '00000000-0000-4000-8000-000000000001';
   write(BASE + '/store/blobs/base-seed~0', {s: JSON.stringify(snapshot), i: 0, n: 1});
   if (kanji) write(BASE + '/kanji', {revision: kanji.revision, progress: kanji.progress});
   write(BASE + '/head', {v: 1, revision, fingerprint, savedAt: new Date().toISOString(), generation: 1, base: {id: 'base-seed', n: 1}, log: [], recent: []});
