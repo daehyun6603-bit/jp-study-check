@@ -403,11 +403,13 @@
     if (message) sub = message + (done ? ` · 이번에 ${done}${kind === "dailynew" ? "개" : "장"} 했어요.` : "");
     S = null;
     window.app.state = Object.assign(window.app.state || {}, { sessionKind: null, queue: [], idx: 0 });
-    $("completeTitle").textContent = title;
-    $("completeSub").textContent = sub;
     // ④에서 시작했고 오늘 분량이 남았으면 홈에 가지 않고 다음 묶음을 바로 이어서 한다.
     plan.home.invalidate();
     const left = Iroha.ui.active?.slot === "word" && kind !== "dailynew" ? plan.roadmap.status("word").left || 0 : 0;
+    // 오늘 분량이 남았는데 그만두면 "학습 완료"가 아니라 여기까지 한 것.
+    if (left && !message) title = "여기까지 했어요";
+    $("completeTitle").textContent = title;
+    $("completeSub").textContent = sub;
     const next = $("completeNext"), homeBtn = $("completeHome");
     if (next) {
       next.hidden = !left;

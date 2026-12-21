@@ -640,3 +640,6 @@ html.kg-open, html.kg-open body { overflow: hidden; }
 .xp-photo-missing { display: grid; gap: 4px; padding: 14px; border: 1px dashed var(--switch-off); border-radius: var(--radius-sm); background: var(--fill); }
 .xp-photo-missing p { margin: 0; font-size: var(--fs-md); line-height: 1.55; color: var(--ink); overflow-wrap: anywhere; }
 .xp-photo-missing p + p { color: var(--ink-soft); }
+
+/* 한국어 안내 문장은 어절 단위로 줄바꿈 ("요."만 다음 줄로 떨어지지 않게). */
+.ex-note, .wr-note, .car-note { word-break: keep-all; overflow-wrap: anywhere; }

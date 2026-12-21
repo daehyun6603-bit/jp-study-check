@@ -14,7 +14,7 @@
     "screen-study": "단어 카드",
     "screen-evening": "오답 복습",
     "screen-exam": "교재",
-    "screen-complete": "학습 완료",
+    "screen-complete": "학습 결과",
   };
   const UNIT_TITLES = {
     people: "PART 1 · 사람",

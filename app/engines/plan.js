@@ -262,7 +262,8 @@
       left,
       avail,
       full: n >= goal,
-      badge: `${Math.min(n, goal)}/${goal}`,
+      // 풀 게 없어 끝난 칸은 "0/10"이 아니라 "없음" (오답 칸과 같은 말).
+      badge: !avail && !n ? "없음" : `${Math.min(n, goal)}/${goal}`,
       detail:
         !avail && n < baseOf(slot, now)
           ? n ? "오늘 풀 문제를 모두 풀었어요" : "오늘 풀 문제가 없어요"

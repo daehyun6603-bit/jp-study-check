@@ -110,7 +110,7 @@
         : total
           ? "오늘 틀린 " + total + "문제 모두 맞힘"
           : "오늘 틀린 문제가 아직 없어요 · 틀리면 여기 모여요";
-    return taskRow({ action: "todayPractice", icon: left ? "again" : "check", title: "오늘 틀린 문제 연습", detail, badge: left ? String(left) : total ? "완료" : "없음" }, "new");
+    return taskRow({ action: "todayPractice", icon: left ? "again" : "check", title: "오늘 틀린 문제 연습", detail, badge: left ? left + "개" : total ? "완료" : "없음" }, "new");
   }
   /** The 더 하기 line names what is inside, so it can stay closed. */
   function moreHint() {
@@ -255,10 +255,12 @@
   function install() {
     document.addEventListener("click", onClick);
     document.addEventListener("iroha-home-updated", render);
-    document.addEventListener("visibilitychange", () => !document.hidden && refresh());
-    window.addEventListener("focus", refresh);
+    // 돌아왔을 때는 바뀐 게 있을 때만 다시 그린다. 그대로인데 다시 그리면
+    // 화면을 처음 누를 때(창이 focus를 받는 순간) 버튼이 바뀌어 그 누름이 사라진다.
+    document.addEventListener("visibilitychange", () => !document.hidden && render());
+    window.addEventListener("focus", render);
     window.addEventListener("study-sync-local-write", () => setTimeout(render, 50));
-    setInterval(() => !document.hidden && refresh(), 60000);
+    setInterval(() => !document.hidden && render(), 60000);
   }
 
   Iroha.ui.home = Object.freeze({ render, refresh, go, install, launch });
