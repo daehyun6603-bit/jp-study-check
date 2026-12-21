@@ -604,7 +604,7 @@ function blocks(row) {
 function cardHtml(c, i, n) {
  return `<article class="ct-rcard"><p class="ct-rcount">${i + 1} / ${n}</p><h3>${esc(c.t)}</h3>${c.tb ? `<table class="ct-tb">${c.tb.map((r, k) => `<tr>${r.map(v => k ? `<td>${esc(v)}</td>` : `<th>${esc(v)}</th>`).join('')}</tr>`).join('')}</table>` : ''}${c.list ? `<p class="ct-rlist" lang="ja">${esc(c.list)}</p>` : ''}
   <div class="ct-rows" lang="ja">${c.rows.map(r => `<div class="ct-eq">${blocks(r)}</div>`).join('')}</div>
-  <p class="ct-tip">${esc(c.tip).replace(/\n/g, '<br>')}</p>${c.foot ? `<p class="ct-foot" lang="ja">${esc(c.foot)}</p>` : ''}</article>`;
+  ${c.tip ? `<p class="ct-tip">${esc(c.tip).replace(/\n/g, '<br>')}</p>` : ''}${c.foot ? `<p class="ct-foot" lang="ja">${esc(c.foot)}</p>` : ''}</article>`;
 }
 function showCard(t, intro) {
  const cards = CARDS[t - 1], back = intro && session ? backAct() : 'hub';

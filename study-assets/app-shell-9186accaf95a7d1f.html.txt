@@ -191,6 +191,6 @@
 <script src="./app/ui/nav.js?v=8957238727"></script>
 <script src="./study-events.js?v=a383f8cb63"></script>
 <script type="module" src="./study-sync.js?v=5921d4217f"></script>
-<script src="./study-assets/conn-trainer-1826c37d50624fe6.js?v=f74f5b1202"></script>
+<script src="./study-assets/conn-trainer-1826c37d50624fe6.js?v=b0ca7af11a"></script>
 <script src="./app/ui/boot.js?v=ca6d432225"></script>
 </body></html>
